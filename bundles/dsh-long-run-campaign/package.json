@@ -1,6 +1,6 @@
 {
   "name": "dsh-long-run-campaign",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Opt-in long-running campaign controller: durable RUNSTATE, goal-round preflight, completion guard, and knowledge/research discipline.",

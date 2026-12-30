@@ -112,6 +112,8 @@ Then run the smoke campaign in [`examples/smoke/BRIEF.md`](../examples/smoke/BRI
 
 If something blocks you, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
+**Next:** read [USAGE.md](USAGE.md) for the complete campaign workflow — drafting a brief with the `long-run-campaign-brief` skill, starting the run in a new session, and reviewing the result. 日本語版は [ja/USAGE.md](ja/USAGE.md)。
+
 ## Configuration
 
 | Variable | Default | Used by |

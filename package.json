@@ -1,6 +1,6 @@
 {
   "name": "dsh-long-run-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Framework-only kit for running long, disciplined autonomous campaigns on DeepSeek Harness: campaign controller, knowledge distillation and two-layer skill management.",

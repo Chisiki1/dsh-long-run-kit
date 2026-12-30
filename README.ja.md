@@ -84,15 +84,29 @@ node tools/check-skill-catalog.mjs --installed
 
 ### 4. smoke キャンペーンを回す
 
-新しい DSH セッションを開き、`long-run-campaign` と `long-run-campaign-brief` がスキルカタログに見えることを確認して、[`examples/smoke/BRIEF.md`](examples/smoke/BRIEF.md) をエージェントに渡します。全体のループを1回だけ通す小さな課題です。
+**同じワークスペースで新しい DSH セッションを開き**、スキルカタログに `long-run-campaign` と `long-run-campaign-brief` があることを確認して、次のブロックを最初のメッセージとして送ります。`<KIT>` はチェックアウトの絶対パスに置き換えてください。
+
+```text
+[long-run:smoke-check-001] ロングランして。
+
+Read examples/smoke/BRIEF.md under <KIT> and run it as a long-run campaign.
+```
+
+smoke brief は全体のループを1回だけ通すための小さな課題です。
 
 `setup → goal round preflight → NEXT_ACTION → roundLog → knowledge action → closure → 独立批評 → DONE_READY`
 
 状態が拒否された場合は、エラーコードが不足しているフィールドを示します（[docs/ja/TROUBLESHOOTING.md](docs/ja/TROUBLESHOOTING.md)）。
 
-### 5. 自分の依頼文を書く
+### 5. 自分のキャンペーンを回す：3ステップ
 
-[`examples/briefs/`](examples/briefs) を出発点に、`long-run-campaign-brief` スキルに従って書きます。コントローラの `schemaVersion: 3` 契約を守り、キャンペーン中の RUNSTATE を手で書き換えないでください。
+これが毎回のキャンペーンの流れです。コピペ用プロンプトとレビューチェックリストを含む詳しい手順は **[docs/ja/USAGE.md](docs/ja/USAGE.md)** にあります（English: [docs/USAGE.md](docs/USAGE.md)）。
+
+1. **指示文作成スキルで brief を作る。** 任意の DSH セッションで、`long-run-campaign-brief` を読み込んで目的・成果物・制約を伝え、brief を書いてもらいます。確認の質問には答えてください。仕上がりは `[long-run:<campaign-id>]` で始まり、合格条件・正直なフォールバック・成果物・批評プロトコルを含みます。
+2. **新しいセッションを開く**（同じワークスペース）。これが推奨です。setup ターンが brief 作成の会話と混ざらず、preflight が確実に付きます。
+3. **brief を最初のメッセージとして貼る。** エージェントが setup ターン（goal と RUNSTATE の作成）を実行してターンを終え、DSH が goal round を進めます。あとは走らせ、承認依頼に答え、クロージャ時に成果物と独立批評の評決を確認します。
+
+キャンペーン中の RUNSTATE は、コントローラの文書化された遷移以外で手で書き換えないでください。
 
 ## キャンペーンの流れ
 
@@ -109,10 +123,11 @@ node tools/check-skill-catalog.mjs --installed
 
 | ドキュメント | 内容 |
 | --- | --- |
+| [docs/ja/USAGE.md](docs/ja/USAGE.md) / [docs/USAGE.md](docs/USAGE.md) | **導入後にまず読む：** brief 作成 → 新セッションで開始 → 結果確認までの一連の使い方。 |
 | [docs/INSTALL.md](docs/INSTALL.md) / [docs/ja/INSTALL.md](docs/ja/INSTALL.md) | 導入手順、検証、アップデート、アンインストール。 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) / [docs/ja/ARCHITECTURE.md](docs/ja/ARCHITECTURE.md) | コンポーネント、契約、データフロー、設計境界。 |
 | [docs/SKILL-LAYERS.md](docs/SKILL-LAYERS.md) / [docs/ja/SKILL-LAYERS.md](docs/ja/SKILL-LAYERS.md) | 2層スキルモデル、台帳契約、監査ツール。 |
-| [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | 検証済み DSH バージョン、対応 OS、アップグレード方針。 |
+| [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) / [docs/ja/COMPATIBILITY.md](docs/ja/COMPATIBILITY.md) | 検証済み DSH バージョン、対応 OS、アップグレード方針。 |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) / [docs/ja/TROUBLESHOOTING.md](docs/ja/TROUBLESHOOTING.md) | よくあるエラーコードと最初の確認。 |
 
 ## 設計原則

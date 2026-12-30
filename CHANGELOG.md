@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-30
+
+### Added
+
+- `docs/USAGE.md` and `docs/ja/USAGE.md`: a detailed end-to-end usage guide — draft the brief with the `long-run-campaign-brief` skill, start the run in a new session, review closure.
+- `docs/ja/COMPATIBILITY.md`: Japanese compatibility documentation.
+
+### Changed
+
+- README (English and Japanese): clearer quick start, the three-step campaign loop, and links to the usage guide.
+- INSTALL: points to the usage guide after verification.
+- Repository hygiene: requires the new usage documents.
+
 ## [0.1.0] — 2026-12-30
 
 First public release of the framework-only kit.
@@ -23,5 +36,6 @@ First public release of the framework-only kit.
 - Framework only: no domain knowledge, no domain-specific skills, no personal data, no bundled ledger or campaign state.
 - Verified against DeepSeek Harness `0.3.0-rc.4`.
 
-[Unreleased]: https://github.com/Chisiki1/dsh-long-run-kit/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Chisiki1/dsh-long-run-kit/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Chisiki1/dsh-long-run-kit/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Chisiki1/dsh-long-run-kit/releases/tag/v0.1.0

@@ -110,6 +110,8 @@ node tools/check-repo-hygiene.mjs
 
 詰まった場合は [TROUBLESHOOTING.md](TROUBLESHOOTING.md) を参照してください。
 
+**次に読む:** [USAGE.md](USAGE.md) に、キャンペーンの一連の流れ（`long-run-campaign-brief` で brief を作る → 新しいセッションで開始する → 結果を確認する）を詳しく書いています。English: [../USAGE.md](../USAGE.md)。
+
 ## 設定
 
 | 環境変数 | 既定値 | 利用者 |

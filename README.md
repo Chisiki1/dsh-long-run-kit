@@ -84,15 +84,29 @@ node tools/check-skill-catalog.mjs --installed
 
 ### 4. Run the smoke campaign
 
-Open a fresh DSH session, make sure the `long-run-campaign` and `long-run-campaign-brief` skills are visible in the skill catalog, and point the agent at [`examples/smoke/BRIEF.md`](examples/smoke/BRIEF.md). It is a deliberately small task designed to exercise the whole loop once:
+Open a **new DSH session** in the same workspace, make sure the skill catalog shows `long-run-campaign` and `long-run-campaign-brief`, then send the block below as the first message. Replace `<KIT>` with the absolute path of your checkout.
+
+```text
+[long-run:smoke-check-001] ロングランして。
+
+Read examples/smoke/BRIEF.md under <KIT> and run it as a long-run campaign.
+```
+
+The smoke brief is a deliberately small task designed to exercise the whole loop once:
 
 `setup → goal round preflight → NEXT_ACTION → roundLog → knowledge action → closure → independent critic → DONE_READY`.
 
 If the controller rejects the state, the error code names the missing field. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
-### 5. Write your own brief
+### 5. Run your own campaign: the three-step loop
 
-Use [`examples/briefs/`](examples/briefs) as a starting point and follow the `long-run-campaign-brief` skill. Keep the controller's `schemaVersion: 3` contract: never hand-edit a live RUNSTATE during a campaign except through the controller's documented transitions.
+This is the normal workflow for every campaign. The full walkthrough — with copy-paste prompts and a review checklist — is in **[docs/USAGE.md](docs/USAGE.md)** (日本語: [docs/ja/USAGE.md](docs/ja/USAGE.md)).
+
+1. **Draft the brief with the brief-authoring skill.** In any DSH session, ask the agent to load `long-run-campaign-brief` and draft a brief for your goal (give the goal, deliverables and constraints; answer its clarifying questions). The result starts with `[long-run:<campaign-id>]` and contains an acceptance bar, an honest fallback, deliverables and the critic protocol.
+2. **Open a new session** in the same workspace. This is recommended: it keeps the setup turn separate from the drafting conversation and makes preflight attach reliably.
+3. **Paste the brief as the first message.** The agent runs the setup turn (goal + RUNSTATE), ends it, and DSH starts the goal rounds. Let it run, answer approval requests, and review the deliverables and the independent critic verdict at closure.
+
+Never hand-edit a live RUNSTATE during a campaign except through the controller's documented transitions.
 
 ## How a campaign runs
 
@@ -120,7 +134,7 @@ dsh-long-run-kit/
 │   └── knowledge-curation-integrity/
 ├── tools/                   Node scripts: adopt, audit, health, hygiene, tests
 ├── examples/                Smoke campaign and starter briefs
-├── docs/                    Install, architecture, skill layers, compatibility, troubleshooting
+├── docs/                    Usage, install, architecture, skill layers, compatibility, troubleshooting
 │   └── ja/                  Japanese documentation
 ├── .github/                 CI, issue and PR templates
 ├── CHANGELOG.md
@@ -134,13 +148,15 @@ dsh-long-run-kit/
 
 | Document | Contents |
 | --- | --- |
+| [docs/USAGE.md](docs/USAGE.md) | **Start here after installing:** the end-to-end campaign walkthrough — draft the brief, start in a new session, review the result. |
 | [docs/INSTALL.md](docs/INSTALL.md) | Detailed installation, verification, upgrade and removal. |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, contracts, data flow and design boundaries. |
 | [docs/SKILL-LAYERS.md](docs/SKILL-LAYERS.md) | The two-layer skill model, ledger contract and audit tools. |
 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | Verified DSH versions, platform support and upgrade policy. |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common failure codes and first checks. |
 | [README.ja.md](README.ja.md) | 日本語の概要。 |
-| [docs/ja/](docs/ja) | 日本語ドキュメント（INSTALL / ARCHITECTURE / SKILL-LAYERS / TROUBLESHOOTING）。 |
+| [docs/ja/USAGE.md](docs/ja/USAGE.md) | 使い方ガイド（導入後の流れ：brief 作成 → 新セッションで開始 → 結果確認）。 |
+| [docs/ja/](docs/ja) | 日本語ドキュメント（USAGE / INSTALL / ARCHITECTURE / SKILL-LAYERS / COMPATIBILITY / TROUBLESHOOTING）。 |
 
 ## Design principles
 

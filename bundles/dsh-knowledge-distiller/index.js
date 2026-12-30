@@ -143,6 +143,10 @@ async function readLedger() {
 }
 
 async function writeLedger(ledger) {
+  // Test-only fault injection used by the rollback tests. It lets them fail the
+  // ledger write on every platform (and under root) without relying on chmod
+  // semantics. Never set this in normal use.
+  if (process.env.DSH_TEST_FAIL_LEDGER_WRITE === '1') throw new Error('injected ledger write failure (DSH_TEST_FAIL_LEDGER_WRITE=1)')
   await ensureKnowledgeRoot()
   const target = ledgerPath()
   const temp = target + '.tmp-' + process.pid + '-' + Date.now() + '-' + Math.random().toString(16).slice(2)

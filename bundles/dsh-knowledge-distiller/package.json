@@ -1,6 +1,6 @@
 {
   "name": "dsh-knowledge-distiller",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Capture work insights, distill them into on-demand skills, and curate them with a six-verb lifecycle.",

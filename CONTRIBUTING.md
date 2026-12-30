@@ -43,6 +43,7 @@ Japanese docs live under `docs/ja/` and `README.ja.md`. When you change a docume
 - Every behavior change needs a regression test in the owning bundle's `test.mjs`.
 - Prefer a test that fails when only the target guard is removed (mutation-sensitive), not merely a test that exercises a happy path.
 - Tests must use temporary directories (`mkdtemp`) and must not read or write `~/.dsh`, the repository's own `.dsh`, or any live RUNSTATE.
+- Ledger write-failure tests use the test-only switch `DSH_TEST_FAIL_LEDGER_WRITE=1`: both bundles' `writeLedger` treat it as an injected write failure, which works the same on Windows, Linux and under root (permission-bit tricks do not). Never set it in normal use.
 - Run `npm test` before opening a pull request.
 
 ## Skill changes

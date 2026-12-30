@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, chmodSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { createHarness, makeState, makeApproach, roundEntry, nextActionCode, defaultLedger } from './test-harness.mjs'
@@ -712,14 +712,15 @@ test('LR-B01', 'long-run and distiller use the same DSH_KNOWLEDGE_ROOT ledger pa
 
 test('LR-B02', 'skill outcomes are idempotent and only recorded after ledger success', async () => {
   const h = createHarness()
+  const previousFailWrite = process.env.DSH_TEST_FAIL_LEDGER_WRITE
   try {
     const ledgerFile = h.ledgerPath
     h.writeState(baseState({ skillCalls: [{ round: 1, name: 'long-run-campaign', persistent: true }, { round: 1, name: 'test-live-state' }], roundLog: [roundEntry(1, { skillsUsed: ['test-live-state'], skillOutcome: 'helped' })] }))
-    chmodSync(ledgerFile, 0o444)
+    process.env.DSH_TEST_FAIL_LEDGER_WRITE = '1'
     await h.preflight()
     assert.equal(h.readState().roundLog[0].outcomeRecorded, undefined)
     assert.equal(h.readLedger().skills.find(skill => skill.name === 'test-live-state').outcomeCounts.helped, 0)
-    chmodSync(ledgerFile, 0o666)
+    delete process.env.DSH_TEST_FAIL_LEDGER_WRITE
     await h.preflight()
     const first = h.readLedger().skills.find(skill => skill.name === 'test-live-state').outcomeCounts.helped
     assert.equal(h.readState().roundLog[0].outcomeRecorded, true)
@@ -728,7 +729,11 @@ test('LR-B02', 'skill outcomes are idempotent and only recorded after ledger suc
     const second = h.readLedger().skills.find(skill => skill.name === 'test-live-state').outcomeCounts.helped
     assert.equal(first, 1)
     assert.equal(second, 1)
-  } finally { try { chmodSync(h.ledgerPath, 0o666) } catch {} ; h.dispose() }
+  } finally {
+    if (previousFailWrite === undefined) delete process.env.DSH_TEST_FAIL_LEDGER_WRITE
+    else process.env.DSH_TEST_FAIL_LEDGER_WRITE = previousFailWrite
+    h.dispose()
+  }
 })
 
 test('LR-B03', 'duplicate skillsUsed in one roundLog entry count once', async () => {

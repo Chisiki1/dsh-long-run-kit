@@ -1,6 +1,6 @@
 {
   "name": "dsh-goal-max-tokens-recovery",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Re-arms an active goal after a reasoning-only max-tokens turn and sends one bounded recovery instruction.",

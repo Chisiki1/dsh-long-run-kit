@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.2] — 2026-12-30
+
+### Fixed
+
+- **Linux test failures.** The ledger-write rollback tests (`LR-B02`, `KD-03`) no longer rely on `chmod` semantics, which do not block an atomic temp-file + rename write on POSIX. A test-only `DSH_TEST_FAIL_LEDGER_WRITE=1` switch makes the ledger write fail deterministically on every platform and under root. The rollback assertions now also confirm the ledger file itself is unchanged.
+- `verification-blindspots.md`: removed internal review ids and measured development numbers; the lessons are now fully generic.
+- Japanese docs: removed a domain-name mention so they match the English wording; README.ja.md now includes the repository layout section.
+- Root `package.json` no longer marks the repository `private`.
+- CHANGELOG wording: "First release" (the repository was private at release time).
+
+### Changed
+
+- Version 0.1.2 across the kit and the three bundles.
+
 ## [0.1.1] — 2026-12-30
 
 ### Added
@@ -19,7 +33,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [0.1.0] — 2026-12-30
 
-First public release of the framework-only kit.
+First release of the framework-only kit.
 
 ### Added
 
@@ -36,6 +50,7 @@ First public release of the framework-only kit.
 - Framework only: no domain knowledge, no domain-specific skills, no personal data, no bundled ledger or campaign state.
 - Verified against DeepSeek Harness `0.3.0-rc.4`.
 
-[Unreleased]: https://github.com/Chisiki1/dsh-long-run-kit/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Chisiki1/dsh-long-run-kit/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Chisiki1/dsh-long-run-kit/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Chisiki1/dsh-long-run-kit/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Chisiki1/dsh-long-run-kit/releases/tag/v0.1.0

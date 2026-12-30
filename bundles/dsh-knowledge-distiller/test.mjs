@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, chmodSync, existsSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -91,24 +91,30 @@ test('KD-02', 'concurrent skill uses and reconciliation serialize without losing
 
 test('KD-03', 'curate and distill roll back skill files when the ledger write fails', async () => {
   const env = await setup()
+  const previousFailWrite = process.env.DSH_TEST_FAIL_LEDGER_WRITE
   try {
     await env.call({ action: 'distill', name: 'rollback-skill', description: 'Rollback fixture.', whenToUse: 'When testing rollback.', content: '# Rollback\n\nBody paragraph.', evidence: 'fixture' })
     const file = env.skillFile('rollback-skill')
     const before = readFileSync(file, 'utf8')
     const ledgerFile = path.join(env.knowledgeRoot, 'ledger.json')
-    chmodSync(ledgerFile, 0o444)
+    const ledgerBefore = readFileSync(ledgerFile, 'utf8')
+    process.env.DSH_TEST_FAIL_LEDGER_WRITE = '1'
     let failed = false
     try { await env.call({ action: 'curate', name: 'rollback-skill', lifecycle: 'strengthen', append: 'should roll back', reason: 'rollback test' }) } catch { failed = true }
     assert.equal(failed, true)
     assert.equal(readFileSync(file, 'utf8'), before)
-    chmodSync(ledgerFile, 0o666)
+    assert.equal(readFileSync(ledgerFile, 'utf8'), ledgerBefore)
     const beforeDistill = readFileSync(file, 'utf8')
-    chmodSync(ledgerFile, 0o444)
     failed = false
     try { await env.call({ action: 'distill', name: 'rollback-skill', description: 'Rollback fixture.', whenToUse: 'When testing rollback.', content: '# Rollback\n\nBody paragraph.', evidence: 'fixture again' }) } catch { failed = true }
     assert.equal(failed, true)
     assert.equal(readFileSync(file, 'utf8'), beforeDistill)
-  } finally { try { chmodSync(path.join(env.knowledgeRoot, 'ledger.json'), 0o666) } catch {} ; env.cleanup() }
+    assert.equal(readFileSync(ledgerFile, 'utf8'), ledgerBefore)
+  } finally {
+    if (previousFailWrite === undefined) delete process.env.DSH_TEST_FAIL_LEDGER_WRITE
+    else process.env.DSH_TEST_FAIL_LEDGER_WRITE = previousFailWrite
+    env.cleanup()
+  }
 })
 
 test('KD-04', 'corrupt or future-version ledger fails closed without resetting history', async () => {

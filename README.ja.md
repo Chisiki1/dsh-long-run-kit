@@ -15,7 +15,7 @@ English: [README.md](README.md)
 - **2層スキル管理** — main スキルは小さな制御面に保ち、運用の詳細は必要なときだけ読む reference に逃がします。
 - **依頼文作成スキル** — 願いを、適応的な探索下限・集団ベースの発想ループ・鮮度ルール・クロージャ批評を備えたキャンペーン契約に変えます。
 
-**ドメイン知識・バグバウンティ向けの内容・個人情報は一切含みません。** 学んだ知識は、あなた自身の `~/.dsh/knowledge` 台帳と `~/.dsh/skills` にのみ蓄積されます。
+**ドメイン知識・ドメイン固有のスキル・個人情報は一切含みません。** 学んだ知識は、あなた自身の `~/.dsh/knowledge` 台帳と `~/.dsh/skills` にのみ蓄積されます。
 
 ---
 
@@ -118,6 +118,31 @@ smoke brief は全体のループを1回だけ通すための小さな課題で�
 6. **学習** — 再利用可能な学びを capture → distill → curate します。
 
 契約の全文は [`bundles/dsh-long-run-campaign/skills/long-run-campaign.md`](bundles/dsh-long-run-campaign/skills/long-run-campaign.md)、実装メモは [`bundles/dsh-long-run-campaign/docs/DETAIL.md`](bundles/dsh-long-run-campaign/docs/DETAIL.md)。
+
+## リポジトリ構成
+
+```text
+dsh-long-run-kit/
+├── bundles/                 DSH バンドル（plugin_manager で導入）
+│   ├── dsh-long-run-campaign/
+│   ├── dsh-knowledge-distiller/
+│   └── dsh-goal-max-tokens-recovery/
+├── skills/                  ユーザースキル（~/.dsh/skills へコピー）
+│   ├── long-run-campaign-brief/
+│   ├── long-run-goal-marker-binding/
+│   ├── subagent-delegation-policy/
+│   └── knowledge-curation-integrity/
+├── tools/                   Node スクリプト：adopt・監査・ヘルス・衛生・テスト
+├── examples/                smoke キャンペーンとスターター brief
+├── docs/                    使い方・導入・アーキテクチャ・スキル2層・互換性・トラブルシューティング
+│   └── ja/                  日本語ドキュメント
+├── .github/                 CI、issue / PR テンプレート
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+└── LICENSE
+```
 
 ## ドキュメント
 

@@ -1280,6 +1280,8 @@ export function apply(ctx) {
   }
 
   const writeLedger = ledger => {
+    // Test-only fault injection; see dsh-knowledge-distiller writeLedger.
+    if (process.env.DSH_TEST_FAIL_LEDGER_WRITE === '1') return false
     const temp = ledgerPath + '.tmp-' + process.pid + '-' + Date.now() + '-' + Math.random().toString(16).slice(2)
     try {
       writeFileSync(temp, JSON.stringify(ledger, null, 2) + '\n', 'utf8')

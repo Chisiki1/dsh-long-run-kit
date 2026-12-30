@@ -1,0 +1,45 @@
+{
+  "name": "dsh-goal-max-tokens-recovery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Re-arms an active goal after a reasoning-only max-tokens turn and sends one bounded recovery instruction.",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "goal",
+    "recovery"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chisiki1/dsh-long-run-kit.git",
+    "directory": "bundles/dsh-goal-max-tokens-recovery"
+  },
+  "homepage": "https://github.com/Chisiki1/dsh-long-run-kit#readme",
+  "bugs": {
+    "url": "https://github.com/Chisiki1/dsh-long-run-kit/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

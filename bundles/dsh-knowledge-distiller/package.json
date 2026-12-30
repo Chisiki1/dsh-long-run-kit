@@ -1,0 +1,55 @@
+{
+  "name": "dsh-knowledge-distiller",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Capture work insights, distill them into on-demand skills, and curate them with a six-verb lifecycle.",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "knowledge",
+    "skills",
+    "self-improvement"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chisiki1/dsh-long-run-kit.git",
+    "directory": "bundles/dsh-knowledge-distiller"
+  },
+  "homepage": "https://github.com/Chisiki1/dsh-long-run-kit#readme",
+  "bugs": {
+    "url": "https://github.com/Chisiki1/dsh-long-run-kit/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills/*.md",
+    "README.md",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

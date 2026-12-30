@@ -1,0 +1,4 @@
+- insert:
+    - id: long-run-campaign
+      name: 'dsh-long-run-campaign'
+      config: {}

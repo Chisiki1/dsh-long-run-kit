@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Knowledge distiller">
+  <rect width="64" height="64" rx="14" fill="#111827"/>
+  <path d="M18 40c4-8 10-12 18-12" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M34 24l8-4-2 9" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 48h20" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30 54h14" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="22" cy="22" r="5" fill="none" stroke="#f472b6" stroke-width="4"/>
+</svg>

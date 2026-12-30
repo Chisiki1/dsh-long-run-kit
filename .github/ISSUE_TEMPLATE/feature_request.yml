@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose an improvement to the framework.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What long-run failure or friction does this address?
+      description: Describe the concrete problem, not only the proposed solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should happen, and which component should own it?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - controller (campaign state / gates)
+        - knowledge distiller / ledger
+        - skills and brief authoring
+        - tools / docs / CI
+        - other
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Framework-only constraints
+      options:
+        - label: This proposal does not add domain knowledge, domain-specific content or personal data.
+          required: true

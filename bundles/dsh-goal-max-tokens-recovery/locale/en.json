@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Goal max-tokens recovery",
+    "description": "Re-arms an active goal after a reasoning-only max-tokens turn and sends one bounded recovery instruction.",
+    "detail": "docs/DETAIL.md"
+  }
+}

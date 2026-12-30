@@ -1,0 +1,33 @@
+{
+  "name": "dsh-long-run-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-only kit for running long, disciplined autonomous campaigns on DeepSeek Harness: campaign controller, knowledge distillation and two-layer skill management.",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "long-run",
+    "agent",
+    "campaign",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chisiki1/dsh-long-run-kit.git"
+  },
+  "homepage": "https://github.com/Chisiki1/dsh-long-run-kit#readme",
+  "bugs": {
+    "url": "https://github.com/Chisiki1/dsh-long-run-kit/issues"
+  },
+  "scripts": {
+    "test": "node tools/run-tests.mjs",
+    "check:skills": "node tools/check-skill-catalog.mjs",
+    "check:hygiene": "node tools/check-repo-hygiene.mjs",
+    "check": "node tools/check-repo-hygiene.mjs && node tools/check-skill-catalog.mjs && node tools/run-tests.mjs"
+  }
+}

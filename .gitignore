@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Local DSH runtime state (never commit ledgers, inboxes or RUNSTATE files)
+.dsh/
+knowledge/
+*.token
+*.local.json
+RUNSTATE*.json
+
+# Logs and editor files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Test and coverage output
+coverage/
+.tmp/
+tmp/

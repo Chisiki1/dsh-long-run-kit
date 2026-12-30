@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ゴールのmax-tokens復旧",
+    "description": "reasoningのみで出力上限に達したターンの後、アクティブなゴールを1回だけ安全に再開します。",
+    "detail": "docs/DETAIL.md"
+  }
+}

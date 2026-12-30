@@ -1,0 +1,48 @@
+{
+  "name": "dsh-long-run-campaign",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Opt-in long-running campaign controller: durable RUNSTATE, goal-round preflight, completion guard, and knowledge/research discipline.",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "long-run",
+    "agent",
+    "campaign"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chisiki1/dsh-long-run-kit.git",
+    "directory": "bundles/dsh-long-run-campaign"
+  },
+  "homepage": "https://github.com/Chisiki1/dsh-long-run-kit#readme",
+  "bugs": {
+    "url": "https://github.com/Chisiki1/dsh-long-run-kit/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills/*.md",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "skills/references/**"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
